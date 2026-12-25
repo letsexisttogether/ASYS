@@ -28,4 +28,13 @@ namespace ASYS
 
     #define ASYSDefineIsGet(className, name, code)                          \
         ASYSDefineGetPrivate(Is, className, name, code)
+
+    /**
+    * @details As for now it only is for cheap-to-copy values
+    */
+    #define ASYSDefineSet(className, type, name, fieldName, value)          \
+        auto className::Set##name(const type value) -> void                 \
+        {                                                                   \
+            fieldName = value;                                              \
+        }
 };
